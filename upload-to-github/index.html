@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, My Love</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section class="lock" id="lock" aria-label="Secret code">
+  <div class="lock-inner">
+    <div class="eyebrow">Something is waiting for you</div>
+    <h1 class="lock-title">Enter the secret code</h1>
+    <form class="code-form" id="codeForm" autocomplete="off">
+      <input class="code-input" id="codeInput" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" placeholder="Secret code" aria-label="Secret code">
+      <button class="btn code-go" type="submit">Open</button>
+    </form>
+    <div class="lock-msg" id="lockMsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="decoy" id="decoy" hidden>
+  <div class="decoy-inner">
+    <video class="decoy-img" id="decoyVideo" src="assets/public/wrong.mp4" playsinline loop preload="auto" aria-label="Wrong code"></video>
+    <button class="decoy-back" id="decoyBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+  </div>
+</div>
+
+<main id="main" hidden>
+  <header class="hero wrap">
+    <div class="eyebrow reveal">Today is all about you</div>
+    <h1 class="reveal d1">Happy Birthday <span class="name" id="herName">My Girl</span></h1>
+    <p class="sub reveal d2">My love for you is constant, just like God's love.</p>
+
+    <div class="cake-zone reveal d3">
+      <div class="cake">
+        <div class="candles" id="candles" role="group" aria-label="Birthday candles"></div>
+        <svg viewBox="0 0 300 250" aria-hidden="true">
+          <ellipse cx="150" cy="236" rx="140" ry="12" fill="#000" opacity=".28"/>
+          <!-- plate -->
+          <ellipse cx="150" cy="226" rx="138" ry="16" fill="#e9dfe6"/>
+          <!-- bottom tier -->
+          <rect x="30" y="150" width="240" height="74" rx="10" fill="#f4a7b9"/>
+          <ellipse cx="150" cy="150" rx="120" ry="14" fill="#f8c3cf"/>
+          <path d="M30 158 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 q15 22 30 0 v-10 h-240z" fill="#fff4f0"/>
+          <g fill="#ffc46b"><circle cx="60" cy="196" r="4"/><circle cx="105" cy="204" r="4"/><circle cx="150" cy="196" r="4"/><circle cx="195" cy="204" r="4"/><circle cx="240" cy="196" r="4"/></g>
+          <!-- top tier -->
+          <rect x="62" y="94" width="176" height="62" rx="8" fill="#7a4a8a"/>
+          <ellipse cx="150" cy="94" rx="88" ry="11" fill="#9563a6"/>
+          <path d="M62 100 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 v-8 h-176z" fill="#fff4f0"/>
+          <path d="M150 128 c-6-8-18-4-14 5 c3 6 14 12 14 12 s11-6 14-12 c4-9-8-13-14-5z" fill="#f4a7b9"/>
+        </svg>
+        <button class="dog" id="dog" aria-label="Pet the puppy">
+          <span class="meow" id="dogSay">Woof! Happy birthday!</span>
+          <span class="dog-sign" aria-hidden="true"><b>Happy Birthday</b><span class="nm">Maha</span><small>by Zuzi</small></span>
+          <svg viewBox="0 0 120 130" aria-hidden="true">
+            <path class="dtail" d="M30 108 C10 104 6 86 14 76" fill="none" stroke="#d9a05b" stroke-width="10" stroke-linecap="round"/>
+            <ellipse cx="36" cy="116" rx="13" ry="9" fill="#c98d4a"/>
+            <ellipse cx="84" cy="116" rx="13" ry="9" fill="#c98d4a"/>
+            <ellipse cx="60" cy="100" rx="30" ry="27" fill="#d9a05b"/>
+            <ellipse cx="60" cy="96" rx="15" ry="19" fill="#f0c789"/>
+            <g class="paws-down">
+              <rect x="44" y="104" width="11" height="20" rx="5" fill="#d9a05b"/>
+              <rect x="65" y="104" width="11" height="20" rx="5" fill="#d9a05b"/>
+              <ellipse cx="49.5" cy="124" rx="8" ry="5.5" fill="#f0c789"/>
+              <ellipse cx="70.5" cy="124" rx="8" ry="5.5" fill="#f0c789"/>
+            </g>
+            <path class="arms-up" d="M42 84 C26 72 26 44 36 12 M78 84 C94 72 94 44 84 12" fill="none" stroke="#d9a05b" stroke-width="10" stroke-linecap="round"/>
+            <path d="M38 76 q22 11 44 0" stroke="#5b8fd6" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="60" cy="83" r="3.6" fill="#ffc46b"/>
+            <ellipse cx="60" cy="54" rx="27" ry="25" fill="#d9a05b"/>
+            <path d="M36 38 C22 40 20 66 31 76 C38 72 41 56 41 44z" fill="#b97a3a"/>
+            <path d="M84 38 C98 40 100 66 89 76 C82 72 79 56 79 44z" fill="#b97a3a"/>
+            <ellipse cx="60" cy="66" rx="13" ry="10" fill="#f0c789"/>
+            <path class="tongue" d="M55.5 68.5 q4.5 11 9 0z" fill="#ff8fa3"/>
+            <path d="M60 63.5 v3 M60 66.5 q-4 4 -8 1 M60 66.5 q4 4 8 1" stroke="#5a3a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="60" cy="60" rx="5" ry="3.6" fill="#3a2a2a"/>
+            <circle cx="58.4" cy="58.9" r="1.2" fill="#ffffff"/>
+            <circle cx="49" cy="50" r="3.6" fill="#2a1840"/>
+            <circle cx="71" cy="50" r="3.6" fill="#2a1840"/>
+            <circle cx="50.3" cy="48.6" r="1.3" fill="#ffffff"/>
+            <circle cx="72.3" cy="48.6" r="1.3" fill="#ffffff"/>
+            <path d="M45 43.5 q4 -2.5 8 0 M67 43.5 q4 -2.5 8 0" stroke="#b97a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="kitten" id="kitten" aria-label="Pet the kitten">
+          <span class="meow" id="meow">Meow! Happy birthday!</span>
+          <svg viewBox="0 0 120 132" aria-hidden="true">
+            <path class="tail" d="M84 112 C106 112 110 90 100 78" fill="none" stroke="#f3d9c4" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="60" cy="102" rx="32" ry="26" fill="#f3d9c4"/>
+            <ellipse cx="60" cy="106" rx="16" ry="16" fill="#fbeee2"/>
+            <ellipse cx="47" cy="125" rx="9" ry="6" fill="#fbeee2"/>
+            <ellipse cx="73" cy="125" rx="9" ry="6" fill="#fbeee2"/>
+            <polygon points="33,46 37,15 56,36" fill="#f3d9c4"/>
+            <polygon points="87,46 83,15 64,36" fill="#f3d9c4"/>
+            <polygon points="37,42 39.5,23 51,36" fill="#f4a7b9"/>
+            <polygon points="83,42 80.5,23 69,36" fill="#f4a7b9"/>
+            <ellipse cx="60" cy="58" rx="30" ry="26" fill="#f3d9c4"/>
+            <path d="M54 37 l2 7 M60 35 v8 M66 37 l-2 7" stroke="#d9a27f" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <g class="eyes">
+              <ellipse cx="49" cy="58" rx="5" ry="6" fill="#2a1840"/>
+              <ellipse cx="71" cy="58" rx="5" ry="6" fill="#2a1840"/>
+              <circle cx="50.8" cy="55.8" r="1.8" fill="#ffffff"/>
+              <circle cx="72.8" cy="55.8" r="1.8" fill="#ffffff"/>
+            </g>
+            <circle cx="41" cy="67" r="4.5" fill="#f4a7b9" opacity=".65"/>
+            <circle cx="79" cy="67" r="4.5" fill="#f4a7b9" opacity=".65"/>
+            <path d="M57 64 h6 l-3 3.5z" fill="#e88aa0"/>
+            <path d="M60 67.5 q-2.5 4 -6 2.5 M60 67.5 q2.5 4 6 2.5" stroke="#8a5a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M36 63 l-15 -3 M36 67 l-15 2 M84 63 l15 -3 M84 67 l15 2" stroke="#b98d74" stroke-width="1.2" stroke-linecap="round"/>
+            <g transform="rotate(-14 60 36)">
+              <polygon points="60,4 47,36 73,36" fill="#ffc46b"/>
+              <path d="M51.5 25 h17 M55 16 h10" stroke="#f4a7b9" stroke-width="3"/>
+              <circle cx="60" cy="4" r="4.5" fill="#f4a7b9"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div class="hint" id="hint" aria-live="polite">Tap a flame to blow it out</div>
+      <button class="btn" id="relight" hidden>Light them again</button>
+    </div>
+  </header>
+
+  <section class="wrap" id="letter">
+    <h2>A little letter, <em>for you</em></h2>
+    <p class="section-note">Read this one slowly.</p>
+    <article class="letter">
+      <p class="greet">My dearest <span data-name>My Love</span>,</p>
+      <p>Happy birthday ma! 🎂🫂💗 Inaiku en life-la romba special-ana day. Nee idha just oru day-nu nenaikalam, aana enaku enoda lucky charm vandha day. 🧚🏻😘</p>
+      <p>Sanda vandhalum en Maha-va vittu ponum-nu naan nenaichadhe illa. Unna kovathula pesurapo enaku romba kashtama irukum, sorry ma. 🥺 Ennala mudinja vara unna happy-ah paathukuren-nu nenaikuren, aana innum nalla paathupen, promise! 💯😌</p>
+      <p>Nee enaku neraya panni iruka. Nee sila time solluva, "Dharani, naan unaku edhum pannala"-nu. Apdi kedaiyadhu ma, nee panna alavuku onnum naan unaku pannala. Nee enakaga pannadhu, enakaga kashtamana situation-la ninnadhu ellam namma love-kaga panna. 🫂💞 Nee thaan en world. 🌍 Inga ethana peru vandhalum Maha-ku aprm thaan. Naan idha summa sollala, en life-la implement panradha nee kandipa paapa. ✨</p>
+      <p>Aprm namma onna grow aagalam—career-la, love-la, financial-la onna grow aagalam. 📈 Kutty Maha-va paathukalam, namma family-ya nalla paathukalam. neraiya love pannalam,neraiya romance pannlam 😁 apa apa kutty sanda potalam. Enga amma, "Nee illama ponalum Maha engala paathupa"-nu sonnapave naan en love life-la win panniten🥹🫂💯💗. Indha happiness nee kuduthadhe podhum🥳. Eppovume naan un kooda thaan irupen. Enna situation vandhalum unaku Dharani irupaan-nu mattum nenaichuko, naan irupen kandipa.🫂Naan sanda pottadhu edhum manasula vechukadha, I am really sorry. 🙏❤️</p>
+      <p>Solla pona en life-la edutha best decision Maha thaan. Neraya peru sonnanga—unta solli iruken—"Unna vena, friend-ah iru"-nu, aana Maha thaan-nu irundhen. Ava mattum thaan ippo enoda lucky charm, my girl, my best friend, my wife, my azhagu, my princess, and also my azhagu pondatti. 👑👰‍♀️💕</p>
+      <p>Love you ma! ❤️😘 Edhukum bayapadadha, ellam namma aasa patta wish ellam nadakum, enoda Maha aasa pattadhu nadakum. 🌟 Jesus namma kooda iruparu, naanum prayer panren, learn pannikiren. 😌✝️</p>
+      <p class="last">இந்த அழகான special day la enoda அழகு-க்கு இனிய பிறந்த நாள் வாழ்த்துக்கள் 🫂😘💋💗🌍😚♾️.</p>
+      <p class="sign">Forever yours<small id="fromName">Dharani</small></p>
+    </article>
+  </section>
+
+  <section class="wrap" id="our-love">
+    <h2>Our <em>love</em></h2>
+    <p class="section-note">A few of my favourite pictures of us. Tap one to see it bigger.</p>
+    <ul class="portraits" id="portraits"></ul>
+  </section>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="close" id="lbClose">Close</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  </div>
+
+  <div class="marquee" aria-label="Our photos, scrolling">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <section class="wrap memories" id="memories">
+    <h2>Memories</h2>
+    <p class="section-note">One little moment of us that always makes me smile. Press play.</p>
+    <figure class="film" style="margin-inline:auto">
+      <div class="screen" id="screen"></div>
+    </figure>
+    <p class="film-cap" id="filmCap"></p>
+  </section>
+
+  <section class="cats-sec" id="cats">
+    <div class="wrap center">
+      <h2><em>MD</em></h2>
+      <p class="section-note">Maa waiting for your hug</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="pair" id="pair">
+        <button class="cat her" id="herCat" aria-label="Tap to move her closer to him"><span class="tapme">Tap me</span><div class="hopper" id="herHop"></div></button>
+        <div class="cat him" id="himCat"><div class="hopper" id="himHop"></div></div>
+        <svg class="hug-heart" id="hugHeart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.4 2.5h1.8c.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+    </div>
+    <div class="wrap center">
+      <div class="bar"><i id="tapBar"></i></div>
+      <p class="cat-msg" id="catMsg" aria-live="polite"></p>
+      <button class="btn" id="catReset" hidden>Play again</button>
+    </div>
+  </section>
+
+  <section class="wrap wish" id="wish">
+    <h2>Send her a hug</h2>
+    <p>Every tap sends a little burst of love across the sky. Tap as many times as you like. There's no limit.</p>
+    <button class="heart-btn" id="heartBtn" aria-label="Send love">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.4 2.5h1.8c.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    </button>
+    <span class="count" id="heartCount">0 hugs sent</span>
+  </section>
+
+  <div class="kid-reel" id="kidReel" hidden>
+    <p class="kid-line">You unlocked a little surprise</p>
+    <div class="marquee">
+      <div class="marquee-track" id="kidTrack"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span class="big">Happy Birthday, <span data-name>My Love</span></span>
+      Made with love, just for you.
+    </div>
+  </footer>
+</main>
+
+<script src="js/vault.js"></script>
+<script src="js/app.js"></script>
+</html>

@@ -1,0 +1,7 @@
+# Real photos, video and song. Never upload these.
+keep-on-your-computer/
+originals/
+
+# Computer junk files
+.DS_Store
+Thumbs.db
